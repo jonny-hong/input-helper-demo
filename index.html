@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>예시 사이트</title>
+<title>Example site</title>
 <!-- An example login for Chrome Web Store reviewers (store/PUBLISH.md), on any https address. One file, no server: it
      checks the code itself, against the public test key of RFC 6238. Also the plain login page of test/e2e_sites.py.
      ?step=code opens the code screen at once, ?cells=6 one box per digit, ?auto=1 submits by itself on the 6th digit,
@@ -25,17 +25,18 @@
   [hidden] { display: none; }
 </style>
 <form id="login">
-  <h2>예시 사이트</h2>
-  <input name="user" placeholder="아이디 (아무 글이나)" required>
-  <input name="password" type="password" placeholder="비밀번호 (아무 글이나)" required>
-  <div class="buttons"><button>로그인</button></div>
+  <h2>Example site</h2>
+  <p>Demo login for reviewing the 입력 도우미 Chrome extension. Any ID and password work. Nothing is sent anywhere.</p>
+  <input name="user" placeholder="ID (anything)" required>
+  <input name="password" type="password" placeholder="Password (anything)" required>
+  <div class="buttons"><button>Log in</button></div>
 </form>
 <form id="verify" role="dialog" aria-labelledby="t" hidden>
-  <h2 id="t">추가 인증</h2>
-  <p>인증 앱에 표시된 6자리 코드를 입력하세요.</p>
+  <h2 id="t">Additional verification</h2>
+  <p>Enter the 6-digit code from your authenticator app.</p>
   <div id="code"></div>
   <p class="bad"></p>
-  <div class="buttons"><button type="button" class="quiet">취소</button><button id="ok" disabled>확인</button></div>
+  <div class="buttons"><button type="button" class="quiet">Cancel</button><button id="ok" disabled>OK (확인)</button></div>
 </form>
 <script>
 const KEY = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"; // RFC 6238 test key: public, nobody's real one
@@ -92,7 +93,7 @@ async function submit() {
   T.wrong++;
   busy = false;
   state = state.map(() => "");
-  verify.querySelector(".bad").textContent = "코드가 맞지 않습니다.";
+  verify.querySelector(".bad").textContent = "Wrong code. Try again.";
   render();
 }
 function show(on = true) {
